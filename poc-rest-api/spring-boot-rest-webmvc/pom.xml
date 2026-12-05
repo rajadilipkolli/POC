@@ -20,7 +20,7 @@
         <org.mapstruct.version>1.6.3</org.mapstruct.version>
         <springdoc-open-ui.version>3.2.1</springdoc-open-ui.version>
 
-        <testcontainers-jooq-codegen-maven-plugin.version>1.0.0</testcontainers-jooq-codegen-maven-plugin.version>
+        <testcontainers-jooq-codegen-maven-plugin.version>1.0.1</testcontainers-jooq-codegen-maven-plugin.version>
 
         <maven-pmd-plugin.version>3.13.0</maven-pmd-plugin.version>
         <dependency-check-maven.version>13.0.0</dependency-check-maven.version>
