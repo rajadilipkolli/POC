@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, Router } from '@angular/router';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { FormsModule } from '@angular/forms';
@@ -28,8 +28,8 @@ describe('PostComponent', () => {
     mockComments,
     mockTags
   );
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(() => {
+    return TestBed.configureTestingModule({
       imports: [FormsModule, PostComponent],
       providers: [
         provideRouter([]),
@@ -65,7 +65,7 @@ describe('PostComponent', () => {
         // which would trigger ngOnInit and make an HTTP call
         component.title = mockPost.title;
       });
-  }));
+  });
 
   afterEach(() => {
     httpTestingController.verify();
