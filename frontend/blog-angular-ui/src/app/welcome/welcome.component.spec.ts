@@ -1,5 +1,5 @@
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
 
@@ -14,7 +14,7 @@ describe('WelcomeComponent', () => {
   let activatedRoute: jasmine.SpyObj<ActivatedRoute>;
   let httpController: HttpTestingController;
 
-  beforeEach(waitForAsync(() => {
+  beforeEach(() => {
     const welcomeDataServiceSpy = jasmine.createSpyObj('WelcomeDataService', [
       'executeHelloWorldBeanServiceWithPathVariable',
       'executeHelloWorldBeanService'
@@ -23,7 +23,7 @@ describe('WelcomeComponent', () => {
       snapshot: { params: { name: 'testUser' } }
     });
 
-    TestBed.configureTestingModule({
+    return TestBed.configureTestingModule({
       imports: [WelcomeComponent],
       providers: [
         provideRouter([]),
@@ -44,7 +44,7 @@ describe('WelcomeComponent', () => {
         httpController = TestBed.inject(HttpTestingController);
         fixture.detectChanges();
       });
-  }));
+  });
 
   afterEach(() => {
     httpController.verify();

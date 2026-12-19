@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -14,8 +14,8 @@ describe('LoginComponent', () => {
   let router: Router;
   let hardcodedAuthService: HardcodedAuthenticationService;
   let httpTestingController: HttpTestingController;
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(() => {
+    return TestBed.configureTestingModule({
       imports: [LoginComponent],
       providers: [
         provideRouter([]),
@@ -34,7 +34,7 @@ describe('LoginComponent', () => {
         httpTestingController = TestBed.inject(HttpTestingController);
         fixture.detectChanges();
       });
-  }));
+  });
 
   afterEach(() => {
     httpTestingController.verify();

@@ -1,5 +1,5 @@
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 
 import { Comment, ListPostsComponent, Post, PostList, Tag } from './list-posts.component';
@@ -28,8 +28,8 @@ describe('ListPostsComponent', () => {
     new Post('Test Title 2', 'Content 2', 'user1', new Date().toISOString(), [], [])
   ]);
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(() => {
+    return TestBed.configureTestingModule({
       imports: [ListPostsComponent],
       providers: [
         provideRouter([]),
@@ -47,7 +47,7 @@ describe('ListPostsComponent', () => {
         httpTestingController = TestBed.inject(HttpTestingController);
         // Remove fixture.detectChanges() from here to prevent initial HTTP request
       });
-  }));
+  });
 
   afterEach(() => {
     httpTestingController.verify();

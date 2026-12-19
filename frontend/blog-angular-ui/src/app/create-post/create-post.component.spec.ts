@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
 
@@ -16,8 +16,8 @@ describe('CreatePostComponent', () => {
   let router: Router;
   let datePipe: jasmine.SpyObj<DatePipe>;
   const fixedDate = '2025-06-06T10:00:00';
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
+  beforeEach(() => {
+    return TestBed.configureTestingModule({
       imports: [FormsModule, CreatePostComponent],
       providers: [
         provideRouter([]),
@@ -43,7 +43,7 @@ describe('CreatePostComponent', () => {
 
         // We don't need to call detectChanges() here to prevent multiple HTTP calls
       });
-  }));
+  });
 
   afterEach(() => {
     httpTestingController.verify();
