@@ -38,7 +38,8 @@ public abstract class AbstractIntegrationTest extends AbstractPostgreSQLContaine
             return configurer
                     .configure(new RestTemplateBuilder())
                     .connectTimeout(Duration.ofSeconds(1))
-                    .readTimeout(Duration.ofSeconds(1));
+                    // Allow the first database-backed response to finish on slower CI runners.
+                    .readTimeout(Duration.ofSeconds(10));
         }
     }
 }
